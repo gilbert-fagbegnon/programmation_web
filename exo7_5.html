@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Connexion</title>
+    <style>
+      /* ── Page entière centrée ── */
+      body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        background-color: #f0f2f5;
+        font-family: Arial, sans-serif;
+      }
+
+      /* ── La boîte principale ── */
+      .formulaire {
+        background-color: white;
+        border: 2px solid #333;
+        padding: 40px;
+        width: 350px;
+        border-radius: 8px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      /* ── Titre Connexion ── */
+      h2 {
+        text-align: center;
+        margin-bottom: 30px;
+        font-size: 24px;
+        color: #333;
+      }
+
+      /* ── Chaque ligne label + champ ── */
+      .champ {
+        display: flex;
+        align-items: center;
+        margin-bottom: 20px;
+      }
+
+      /* ── Les labels Login / Password ── */
+      .champ label {
+        width: 90px;
+        font-size: 15px;
+        color: #333;
+      }
+
+      /* ── Les champs de saisie ── */
+      .champ input {
+        flex: 1;
+        padding: 8px;
+        border: 1px solid #999;
+        border-radius: 4px;
+        font-size: 14px;
+        outline: none;
+      }
+
+      .champ input:focus {
+        border-color: #4a90e2;
+        box-shadow: 0 0 4px rgba(74, 144, 226, 0.4);
+      }
+
+      /* ── Ligne des boutons ── */
+      .boutons {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 30px;
+      }
+
+      /* ── Style commun des boutons ── */
+      .boutons button {
+        padding: 10px 25px;
+        border: 2px solid #333;
+        border-radius: 4px;
+        font-size: 14px;
+        cursor: pointer;
+        background-color: white;
+        transition: background-color 0.2s;
+      }
+
+      /* ── Bouton Connexion ── */
+      .btn-connexion:hover {
+        background-color: #4a90e2;
+        color: white;
+        border-color: #4a90e2;
+      }
+
+      /* ── Bouton S'inscrire ── */
+      .btn-inscrire:hover {
+        background-color: #27ae60;
+        color: white;
+        border-color: #27ae60;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="formulaire">
+      <!-- Titre -->
+      <h2>Connexion</h2>
+
+      <!-- Champ Login -->
+      <div class="champ">
+        <label for="login">Login</label>
+        <input type="text" id="login" placeholder="Votre login" />
+      </div>
+
+      <!-- Champ Password -->
+      <div class="champ">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Votre mot de passe" />
+      </div>
+
+      <!-- Boutons -->
+      <div class="boutons">
+        <button class="btn-connexion" onclick="seConnecter()">Connexion</button>
+        <button class="btn-inscrire" onclick="sInscrire()">S'inscrire</button>
+      </div>
+    </div>
+
+    <script>
+      function seConnecter() {
+        // Récupérer les valeurs saisies
+        var login = document.getElementById("login").value;
+        var password = document.getElementById("password").value;
+
+        // Vérifier que les champs ne sont pas vides
+        if (login === "" || password === "") {
+          alert("Veuillez remplir tous les champs !");
+          return;
+        }
+
+        // Vérification login + password
+        if (login === "prof" && password === "abcd") {
+          alert("Connexion réussie ! Bienvenue " + login);
+        } else {
+          alert("Login ou password incorrect !");
+        }
+      }
+
+      function sInscrire() {
+        alert("Redirection vers la page d'inscription...");
+      }
+    </script>
+  </body>
+</html>
